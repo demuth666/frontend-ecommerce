@@ -3,7 +3,7 @@ import {useForm} from "react-hook-form";
 import FormInput from "../../components/FormInput/FormInput.tsx";
 import * as yup from "yup";
 import {yupResolver} from "@hookform/resolvers/yup";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import Swal from "sweetalert2";
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
 

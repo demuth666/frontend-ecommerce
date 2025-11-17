@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import PlainHeroSection from '../../components/PlainHeroSection/PlainHeroSection';
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import {convertTimeStampToDate} from "../../utils/date.ts";
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
 

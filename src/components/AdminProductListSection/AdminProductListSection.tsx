@@ -1,17 +1,57 @@
-import React, { useState } from 'react'
+import React, {useEffect, useState} from 'react'
 import useSortableHeader from '../../hooks/useSortableHeader';
 import SortableHeader from '../SortableHeader/SortableHeader';
 import Pagination from '../Pagination/Pagination';
 import { Link } from 'react-router-dom';
+import useGrpcApi from "../../hooks/useGrpcApi.tsx";
+import {getProductClient} from "../../api/grpc/client.ts";
+import {formatToIDR} from "../../utils/number.ts";
+
+interface Product {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    imageUrl: string;
+}
 
 function AdminProductListSection() {
+    const listApi = useGrpcApi()
     const { handleSort, sortConfig } = useSortableHeader();
+    const [items, setItems] = useState<Product[]>([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const totalPages = 5;
+    const [totalPages, setTotalPages] = useState(0);
 
     const handlePageChange = (page: number) => {
         setCurrentPage(page);
     };
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const res = await listApi.callApi(getProductClient().listProductsAdmin({
+                pagination: {
+                    currentPage: currentPage,
+                    itemPerPage: 2,
+                    sort: sortConfig.direction ?{
+                        direction: sortConfig.direction,
+                        field: sortConfig.key,
+                    } : undefined
+                }
+            }))
+
+            setItems(res.response.data.map(d => ({
+                description: d.description,
+                id: d.id,
+                name: d.name,
+                imageUrl: d.imageUrl,
+                price: d.price,
+            })))
+
+            setTotalPages(res.response.pagination?.totalPageCount ?? 0)
+        }
+
+        fetchData();
+    }, [currentPage, sortConfig.direction, sortConfig.key]);
 
     return (
         <div>
@@ -48,18 +88,20 @@ function AdminProductListSection() {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                    {items.map((item) => (
+                        <tr key={item.id}>
                             <td>
-                                <img src="/images/product-1.png" width="50" alt="Produk" />
+                                <img src={item.imageUrl} width="50" alt="Produk"/>
                             </td>
-                            <td>Kursi Nordic</td>
-                            <td>Rp775.000</td>
-                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum, ipsam?</td>
+                            <td>{item.name}</td>
+                            <td>{formatToIDR(item.price)}</td>
+                            <td>{item.description}</td>
                             <td>
                                 <button className="btn btn-secondary me-2">Edit</button>
                                 <button className="btn">Hapus</button>
                             </td>
                         </tr>
+                    ))}
                     </tbody>
                 </table>
             </div>

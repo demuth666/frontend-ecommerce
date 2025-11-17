@@ -1,5 +1,5 @@
 import {useForm} from "react-hook-form";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import Swal from "sweetalert2";
 import FormInput from "../FormInput/FormInput.tsx";
 import * as yup from "yup";

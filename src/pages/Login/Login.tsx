@@ -4,7 +4,7 @@ import * as yup from 'yup';
 import {yupResolver} from "@hookform/resolvers/yup";
 import Swal from "sweetalert2";
 import FormInput from "../../components/FormInput/FormInput.tsx";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import {useAuthStore} from "../../store/auth.ts";
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
 

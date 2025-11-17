@@ -1,6 +1,6 @@
 import {Link, useLocation, useNavigate} from 'react-router-dom';
 import {useAuthStore} from "../../store/auth.ts";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import Swal from "sweetalert2";
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
 

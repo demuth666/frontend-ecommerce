@@ -1,7 +1,7 @@
 import {Link, useNavigate} from 'react-router-dom';
 import {useAuthStore} from "../../store/auth.ts";
 import Swal from "sweetalert2";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
 
 function AdminNavbar() {

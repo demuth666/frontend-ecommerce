@@ -26,7 +26,7 @@ import AdminDashboardSection from './components/AdminDashboardSection/AdminDashb
 import OrderDetailSection from './components/OrderDetailSection/OrderDetailSection';
 import {useEffect, useState} from "react";
 import {useAuthStore} from "./store/auth.ts";
-import {getAuthClient} from "./api/grpc/client.tsx";
+import {getAuthClient} from "./api/grpc/client.ts";
 
 const router = createBrowserRouter([
     {

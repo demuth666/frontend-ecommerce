@@ -2,7 +2,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import PlainHeroSection from '../../components/PlainHeroSection/PlainHeroSection';
 import {useEffect, useState} from 'react';
 import useGrpcApi from "../../hooks/useGrpcApi.tsx";
-import {getAuthClient} from "../../api/grpc/client.tsx";
+import {getAuthClient} from "../../api/grpc/client.ts";
 
 function AdminProfile() {
     const profileApi = useGrpcApi();
